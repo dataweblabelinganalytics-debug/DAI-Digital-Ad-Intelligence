@@ -1,4 +1,18 @@
-# Digital Content Detection System (DCDS)
+# Digital Ad Intelligence (DAI)
+
+Current Windows Studio workflow ke liye [second PC setup](SECOND_PC_SETUP.md) se shuru karo. Working data [private encrypted release](https://github.com/dataweblabelinganalytics-debug/DAI-Digital-Ad-Intelligence/releases/tag/dai-handoff-20261231) mein hai. Key owner se separately lo. Ek time par ek hi PC par changes karo. Git clone mein videos, weights aur user database nahi hain.
+
+| Kaam | Guide |
+|---|---|
+| CPU, RAM, CUDA, OCR aur Large V3 | [Hardware](HARDWARE_SETUP.md) |
+| Backup, encryption aur restore | [Database transfer](DATABASE_MIGRATION.md) |
+| Hash verification aur recording IDs | [Original media](VIDEO_IMPORT_GUIDE.md) |
+| Laptop par wapas laana | [Return aur rollback](RETURN_TO_ORIGINAL_PC.md) |
+| Tested scope aur limits | [Verification](GITHUB_MIGRATION_REPORT.md) |
+
+Restore aur verification ke baad PowerShell se `.\start.ps1` chalao. [Local Studio](http://127.0.0.1:8011/) mein existing paused jobs dekho. Resume manually karo. Neeche DCDS ke purane CLI aur development instructions hain. Working Studio profile ke liye upar ka setup use karo.
+
+## Digital Content Detection System (DCDS)
 
 DCDS is a universal, local-first digital video intelligence system. The product goal is platform-independent; the first MVP is deliberately limited to recorded local video, timestamped speech processing and text-derived content intervals. It is not a TV or news monitoring product. See [PRODUCT_END_GOAL.md](PRODUCT_END_GOAL.md) and [PROJECT_PROGRESS_LOG.md](PROJECT_PROGRESS_LOG.md) for accepted scope and implementation status.
 
