@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-content-detection"
+version = "0.1.0"
+description = "Local-first universal digital video transcription and content intelligence"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["PyYAML==6.0.3", "python-dotenv==1.0.1"]
+
+[project.optional-dependencies]
+logging-api = ["Flask>=3.1.3,<4", "av>=14", "Pillow>=10", "tzdata", "openpyxl>=3.1,<4"]
+dai = ["av>=14", "numpy>=1.26", "scipy>=1.11", "Pillow>=10", "psutil>=6", "tzdata", "onnxruntime>=1.18", "tokenizers>=0.20"]
+dev = ["pytest>=8,<9", "openpyxl>=3.1,<4"]
+transcription-local = ["faster-whisper==1.2.1", "ctranslate2==4.8.2"]
+transcription-assemblyai = []
+transcription-deepgram = []
+transcription-sarvam = []
+transcription-groq = []
+transcription-openai = []
+transcription-google = ["google-auth>=2.35,<3"]
+transcription-azure = []
+transcription-metrics = ["psutil>=6.1,<8"]
+segmentation-semantic = ["sentence-transformers[onnx]==5.1.2"]
+
+[project.scripts]
+dcds = "digital_content_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"digital_content_detection.logging_api" = ["*.sql", "taxonomy_v2.json", "worker_v2.json", "desk/*","studio/*"]
+"digital_content_detection.dai" = ["*.sql", "*.ps1"]

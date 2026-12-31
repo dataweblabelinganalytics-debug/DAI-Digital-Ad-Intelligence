@@ -1,0 +1,13 @@
+{
+  "media_version": "mv_01",
+  "taxonomy_version": "v1",
+  "scope": "CB",
+  "start_time": "00:08:15",
+  "end_time": "00:11:15",
+  "type_codes": [
+    "FS",
+    "LB"
+  ],
+  "regions": [],
+  "note": "Check all individual spots and any simultaneous bands."
+}

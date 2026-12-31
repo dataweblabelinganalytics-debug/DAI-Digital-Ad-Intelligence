@@ -1,0 +1,219 @@
+{
+  "type": "object",
+  "properties": {
+    "time_basis": {
+      "type": "string",
+      "enum": [
+        "RECORDING",
+        "CLIP"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "NEEDS_NEXT",
+        "NEEDS_PREVIOUS",
+        "SPLIT",
+        "MERGE",
+        "REVIEW"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$"
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "SPONSOR",
+              "PROMO",
+              "EDITORIAL",
+              "UNKNOWN"
+            ]
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "FS",
+              "LB",
+              "INT",
+              "VT",
+              "BB",
+              "IN_SCENE",
+              "RIB",
+              "JB",
+              "TB",
+              "SB",
+              "FR",
+              "SQ",
+              "BUG",
+              "POP",
+              "SC",
+              "PIP",
+              "SPOKEN",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "OVERLAY",
+              "INTEGRATION",
+              "AUDIO"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "product_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surface_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "LAPTOP",
+                  "STUDIO_WALL",
+                  "JERSEY",
+                  "OTHER"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ad_category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PRODUCT_BRAND",
+                  "GOVERNMENT",
+                  "TEASER"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sentiment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "POSITIVE",
+                  "NEGATIVE",
+                  "NEUTRAL"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sentiment_target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sentiment_evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "start_time",
+          "end_time",
+          "duration",
+          "role",
+          "placement",
+          "track",
+          "features",
+          "brand_name",
+          "product_name",
+          "evidence_ids",
+          "surface_code",
+          "ad_category",
+          "sentiment",
+          "sentiment_target",
+          "sentiment_evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "time_basis",
+    "decision",
+    "items"
+  ],
+  "additionalProperties": false
+}

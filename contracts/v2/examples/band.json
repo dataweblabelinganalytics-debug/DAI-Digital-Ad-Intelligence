@@ -1,0 +1,26 @@
+{
+  "media_version": "mv_01",
+  "taxonomy_version": "v2",
+  "scope": "ITEM",
+  "start_time": "00:08:20",
+  "end_time": "00:08:30",
+  "type_codes": [],
+  "regions": [
+    {
+      "group": "g1",
+      "x": 0.0,
+      "y": 0.82,
+      "w": 1.0,
+      "h": 0.18
+    }
+  ],
+  "note": null,
+  "position_codes": [
+    "BB"
+  ],
+  "surface_code": null,
+  "ad_category": "PRODUCT_BRAND",
+  "sentiment": "NEUTRAL",
+  "sentiment_target": "Goldiee",
+  "sentiment_evidence": "Only the brand and product name are shown."
+}

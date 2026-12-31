@@ -1,0 +1,7 @@
+{
+  "action": "ACCEPT_PROPOSAL",
+  "proposal_ids": [
+    "prop_01"
+  ],
+  "reason": "Both panels carry the same message and share the same timing."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "rec_01",
+  "revision": 1,
+  "media_version": "mv_01",
+  "source_id": "src_aaj",
+  "platform": "TV",
+  "title": "Aaj Tak pilot recording",
+  "state": "READY",
+  "duration": "01:00:00",
+  "width": 1024,
+  "height": 576,
+  "has_audio": true,
+  "preview_url": "/api/v1/recordings/rec_01/preview",
+  "eof_ref": "edge_eof_01",
+  "frame_lookup": true,
+  "warnings": []
+}

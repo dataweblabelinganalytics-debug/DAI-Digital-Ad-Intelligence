@@ -1,0 +1,149 @@
+{
+  "simulation": true,
+  "marks": [
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "FS"
+      ],
+      "start_time": "00:00:00",
+      "end_time": "00:00:08",
+      "surface_code": null,
+      "ad_category": "PRODUCT_BRAND",
+      "sentiment": "POSITIVE",
+      "sentiment_target": "Product A",
+      "sentiment_evidence": "Presenter praises its durability"
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "LB"
+      ],
+      "start_time": "00:00:10",
+      "end_time": "00:00:18",
+      "surface_code": null,
+      "ad_category": "GOVERNMENT",
+      "sentiment": "NEUTRAL",
+      "sentiment_target": "Public service",
+      "sentiment_evidence": "Visible registration date only"
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "INT"
+      ],
+      "start_time": "00:00:20",
+      "end_time": "00:00:28",
+      "surface_code": null,
+      "ad_category": "TEASER",
+      "sentiment": null,
+      "sentiment_target": null,
+      "sentiment_evidence": null
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "VT"
+      ],
+      "start_time": "00:00:30",
+      "end_time": "00:00:38",
+      "surface_code": null,
+      "ad_category": "PRODUCT_BRAND",
+      "sentiment": "NEUTRAL",
+      "sentiment_target": "Brand B",
+      "sentiment_evidence": "Logo and website only"
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "BB"
+      ],
+      "start_time": "00:00:40",
+      "end_time": "00:00:48",
+      "surface_code": null,
+      "ad_category": "GOVERNMENT",
+      "sentiment": "NEGATIVE",
+      "sentiment_target": "Unsafe driving",
+      "sentiment_evidence": "Explicit warning about dangerous behaviour"
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "IN_SCENE"
+      ],
+      "start_time": "00:00:50",
+      "end_time": "00:00:58",
+      "surface_code": "LAPTOP",
+      "ad_category": null,
+      "sentiment": null,
+      "sentiment_target": null,
+      "sentiment_evidence": null
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "IN_SCENE"
+      ],
+      "start_time": "00:01:00",
+      "end_time": "00:01:08",
+      "surface_code": "STUDIO_WALL",
+      "ad_category": null,
+      "sentiment": null,
+      "sentiment_target": null,
+      "sentiment_evidence": null
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "IN_SCENE"
+      ],
+      "start_time": "00:01:10",
+      "end_time": "00:01:18",
+      "surface_code": "JERSEY",
+      "ad_category": null,
+      "sentiment": null,
+      "sentiment_target": null,
+      "sentiment_evidence": null
+    },
+    {
+      "taxonomy_version": "v2",
+      "media_version": "mv_01",
+      "scope": "ITEM",
+      "type_codes": [],
+      "position_codes": [
+        "RIB"
+      ],
+      "start_time": "00:01:20",
+      "end_time": "00:01:28",
+      "surface_code": null,
+      "ad_category": "TEASER",
+      "sentiment": "POSITIVE",
+      "sentiment_target": "Upcoming model",
+      "sentiment_evidence": "Text praises its design"
+    }
+  ]
+}

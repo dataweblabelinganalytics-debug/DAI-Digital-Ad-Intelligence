@@ -1,0 +1,6517 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DAI local logging demo",
+    "version": "2.2.0",
+    "description": "Local v2 logging profiles. POST /products is only available on the offline analysis server."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "get_api_status",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [],
+        "description": "Local HTTP status only. The API base also accepts GET without a trailing slash."
+      }
+    },
+    "/session": {
+      "delete": {
+        "operationId": "delete_session",
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_session",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_session",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/taxonomy": {
+      "get": {
+        "operationId": "get_taxonomy",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Taxonomy"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyTaxonomy"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/sources": {
+      "get": {
+        "operationId": "get_sources",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Source"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_sources",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings": {
+      "get": {
+        "operationId": "get_recordings",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Recording"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_recordings",
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recording"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{rid}": {
+      "get": {
+        "operationId": "get_recordings_rid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recording"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_recordings_rid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recording"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "\"1\""
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{rid}/preview": {
+      "get": {
+        "operationId": "get_recordings_rid_preview",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partial content",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Range": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Range",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/recordings/{rid}/frame": {
+      "get": {
+        "operationId": "get_recordings_rid_frame",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Frame"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "at",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+              "example": "00:15:00"
+            }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "frame_index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "Use exactly one of at, ref or frame_index. Frame numbering starts at zero."
+      }
+    },
+    "/recordings/{rid}/images/{token}": {
+      "get": {
+        "operationId": "get_recordings_rid_images_token",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/recordings/{rid}/resume": {
+      "get": {
+        "operationId": "get_recordings_rid_resume",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resume"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_recordings_rid_resume",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resume"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{rid}/annotations": {
+      "get": {
+        "operationId": "get_recordings_rid_annotations",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/Annotation"
+                          },
+                          {
+                            "$ref": "#/components/schemas/LegacyAnnotation"
+                          }
+                        ]
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+              "example": "00:15:00"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+              "example": "00:15:00"
+            }
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placement",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "surface_code",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LAPTOP",
+                "STUDIO_WALL",
+                "JERSEY",
+                "OTHER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "ad_category",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRODUCT_BRAND",
+                "GOVERNMENT",
+                "TEASER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "POSITIVE",
+                "NEGATIVE",
+                "NEUTRAL",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment_target",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_recordings_rid_annotations",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Matching existing mark",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Mark"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LegacyMark"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/annotations/{aid}/restore": {
+      "post": {
+        "operationId": "post_annotations_aid_restore",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "\"1\""
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/annotations/{aid}": {
+      "delete": {
+        "operationId": "delete_annotations_aid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "\"1\""
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_annotations_aid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_annotations_aid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Annotation"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LegacyAnnotation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "\"1\""
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/MarkPatch"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LegacyMarkPatch"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/submissions": {
+      "post": {
+        "operationId": "post_submissions",
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/submissions/{sid}": {
+      "get": {
+        "operationId": "get_submissions_sid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/jobs/{jid}": {
+      "get": {
+        "operationId": "get_jobs_jid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/jobs/{jid}/retry": {
+      "post": {
+        "operationId": "post_jobs_jid_retry",
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/reviews": {
+      "get": {
+        "operationId": "get_reviews",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Review"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recording_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placement",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "surface_code",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LAPTOP",
+                "STUDIO_WALL",
+                "JERSEY",
+                "OTHER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "ad_category",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRODUCT_BRAND",
+                "GOVERNMENT",
+                "TEASER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "POSITIVE",
+                "NEGATIVE",
+                "NEUTRAL",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment_target",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/reviews/{vid}": {
+      "get": {
+        "operationId": "get_reviews_vid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "vid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/evidence/{eid}": {
+      "get": {
+        "operationId": "get_evidence_eid",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evidence"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "get_products",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Product"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "brand_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_products",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already confirmed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmProduct"
+              }
+            }
+          }
+        },
+        "description": "Offline analysis profile only. Admin confirms a known product or variant."
+      }
+    },
+    "/brands": {
+      "get": {
+        "operationId": "get_brands",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Brand"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "brand_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/reviews/{vid}/decision": {
+      "post": {
+        "operationId": "post_reviews_vid_decision",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resolution"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "vid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "\"1\""
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{rid}/occurrences": {
+      "get": {
+        "operationId": "get_recordings_rid_occurrences",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Occurrence"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error, including HTTP 401, 403, 404, 409, 412, 413, 415, 416, 422 and 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placement",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "surface_code",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LAPTOP",
+                "STUDIO_WALL",
+                "JERSEY",
+                "OTHER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "ad_category",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRODUCT_BRAND",
+                "GOVERNMENT",
+                "TEASER",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "POSITIVE",
+                "NEGATIVE",
+                "NEUTRAL",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sentiment_target",
+            "in": "query",
+            "description": "Literal null selects unassessed values.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/analytics": {
+      "get": {
+        "operationId": "get_analytics",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "brand_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "coverage_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SELECTED_ONLY",
+                "FULL_RECORDING",
+                "PARTIAL"
+              ]
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "track",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "programme_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creative_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placement",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "surface_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ad_category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment_target",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "analytics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analytics"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/qc-summary": {
+      "get": {
+        "operationId": "get_qc_summary",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recording_ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "QC only. Inclusive recording start date in its local time zone."
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "QC only. Inclusive recording start date in its local time zone."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "qc_summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QCSummary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "post_reports",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "reports",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{identity}": {
+      "get": {
+        "operationId": "get_report",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{identity}/download": {
+      "get": {
+        "operationId": "get_download",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "download",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ops/status": {
+      "get": {
+        "operationId": "get_operations",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "operations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "database": {
+                      "type": "string"
+                    },
+                    "worker": {
+                      "type": "string"
+                    },
+                    "simulation": {
+                      "type": "boolean"
+                    },
+                    "external_ai": {
+                      "type": "boolean"
+                    },
+                    "health": {
+                      "type": "object",
+                      "properties": {
+                        "last_poll_utc": {
+                          "type": "string"
+                        },
+                        "last_error": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      }
+                    },
+                    "free_bytes": {
+                      "type": "integer"
+                    },
+                    "queues": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recordings/{rid}/jobs": {
+      "get": {
+        "operationId": "get_recording_jobs",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "recording_jobs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Job"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiStatus": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "api_base": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "external_ai": {
+            "type": "boolean"
+          },
+          "session_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "status",
+          "api_base",
+          "simulation",
+          "external_ai",
+          "session_url"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          },
+          "workspace_id": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "csrf_token": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "live_enabled": {
+                "type": "boolean"
+              },
+              "processing_mode": {
+                "type": "string"
+              },
+              "frame_lookup": {
+                "type": "boolean"
+              },
+              "max_upload_bytes": {
+                "type": "integer"
+              },
+              "upload_extensions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "external_ai": {
+                "type": "boolean"
+              },
+              "reports": {
+                "type": "boolean"
+              },
+              "resumable": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "user",
+          "workspace_id",
+          "permissions",
+          "csrf_token",
+          "simulation"
+        ]
+      },
+      "Taxonomy": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "CB",
+                    "ITEM",
+                    "RANGE"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "FS",
+                    "LB",
+                    "INT",
+                    "VT",
+                    "BB",
+                    "IN_SCENE",
+                    "RIB",
+                    "JB",
+                    "TB",
+                    "SB",
+                    "FR",
+                    "SQ",
+                    "BUG",
+                    "POP",
+                    "SC",
+                    "PIP",
+                    "SPOKEN",
+                    "OTHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "LAPTOP",
+                    "STUDIO_WALL",
+                    "JERSEY",
+                    "OTHER"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "SP",
+                    "PP",
+                    "BM",
+                    "QR",
+                    "PR",
+                    "ST",
+                    "OT",
+                    "UNK"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          },
+          "ad_categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "PRODUCT_BRAND",
+                    "GOVERNMENT",
+                    "TEASER"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          },
+          "sentiments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "POSITIVE",
+                    "NEGATIVE",
+                    "NEUTRAL"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "label",
+                "active",
+                "requires_note"
+              ]
+            }
+          }
+        },
+        "required": [
+          "version",
+          "scopes",
+          "positions",
+          "surfaces",
+          "types",
+          "ad_categories",
+          "sentiments"
+        ]
+      },
+      "SourceInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "platform",
+          "code",
+          "timezone",
+          "language"
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        }
+      },
+      "UploadMetadata": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "programme_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "recording_start_utc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "input_kind": {
+            "type": "string",
+            "enum": [
+              "UPLOAD"
+            ]
+          },
+          "distinct_airing": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "clock_epoch": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "input_kind",
+          "title",
+          "timezone",
+          "language"
+        ]
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "metadata": {
+            "type": "string",
+            "description": "JSON-encoded UploadMetadata object"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "metadata"
+        ]
+      },
+      "RecordingPatch": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "programme_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "recording_start_utc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Recording": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "programme_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "recording_start_utc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PREPARING",
+              "READY",
+              "FAILED"
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00",
+            "nullable": true
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "has_audio": {
+            "type": "boolean"
+          },
+          "frame_lookup": {
+            "type": "boolean"
+          },
+          "preview_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "eof_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "possible_gaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_time": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                  "example": "00:15:00"
+                },
+                "end_time": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                  "example": "00:15:00"
+                }
+              }
+            }
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "clock_epoch": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state"
+        ]
+      },
+      "Frame": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "frame_ref": {
+            "type": "string"
+          },
+          "previous_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "next_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "image_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "frame_index": {
+            "type": "integer"
+          }
+        }
+      },
+      "ResumeInput": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "frame_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "speed": {
+            "type": "number",
+            "enum": [
+              0.5,
+              1,
+              1.5,
+              2,
+              4,
+              8
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "position"
+        ]
+      },
+      "Resume": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00",
+            "nullable": true
+          },
+          "frame_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "speed": {
+            "type": "number"
+          }
+        }
+      },
+      "Mark": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          },
+          "position_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "media_version",
+          "taxonomy_version",
+          "start_time",
+          "end_time",
+          "scope",
+          "type_codes",
+          "position_codes"
+        ]
+      },
+      "MarkPatch": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          },
+          "position_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Annotation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "subsecond": {
+            "type": "boolean"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "position_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "INT",
+                "VT",
+                "BB",
+                "IN_SCENE",
+                "RIB",
+                "JB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SPOKEN",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state",
+          "position_codes"
+        ]
+      },
+      "Submit": {
+        "type": "object",
+        "properties": {
+          "recording_id": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "annotation_id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "annotation_id",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "DEFAULT"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "recording_id",
+          "items"
+        ]
+      },
+      "Submission": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "job_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "summed_duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "unique_duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "annotation_id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "annotation_id",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Job"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state",
+          "simulation"
+        ]
+      },
+      "Job": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "submission_id": {
+            "type": "string"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "progress_pct": {
+            "type": "integer",
+            "nullable": true
+          },
+          "elapsed": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "time_basis": {
+            "type": "string",
+            "enum": [
+              "RECORDING"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_action": {
+            "type": "string"
+          },
+          "review_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "annotation_id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "annotation_id",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "nullable": true
+          },
+          "cache_hit": {
+            "type": "boolean"
+          },
+          "external_status": {
+            "type": "string",
+            "enum": [
+              "DISABLED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state",
+          "simulation",
+          "error"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "annotation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "manual": {
+            "type": "object",
+            "properties": {
+              "annotation_id": {
+                "type": "string"
+              },
+              "type_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "position_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "FS",
+                    "LB",
+                    "INT",
+                    "VT",
+                    "BB",
+                    "IN_SCENE",
+                    "RIB",
+                    "JB",
+                    "TB",
+                    "SB",
+                    "FR",
+                    "SQ",
+                    "BUG",
+                    "POP",
+                    "SC",
+                    "PIP",
+                    "SPOKEN",
+                    "OTHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "surface_code": {
+                "type": "string",
+                "enum": [
+                  "LAPTOP",
+                  "STUDIO_WALL",
+                  "JERSEY",
+                  "OTHER"
+                ],
+                "nullable": true
+              },
+              "ad_category": {
+                "type": "string",
+                "enum": [
+                  "PRODUCT_BRAND",
+                  "GOVERNMENT",
+                  "TEASER"
+                ],
+                "nullable": true
+              },
+              "sentiment": {
+                "type": "string",
+                "enum": [
+                  "POSITIVE",
+                  "NEGATIVE",
+                  "NEUTRAL"
+                ],
+                "nullable": true
+              },
+              "sentiment_target": {
+                "type": "string",
+                "nullable": true
+              },
+              "sentiment_evidence": {
+                "type": "string",
+                "nullable": true
+              },
+              "note": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "comparison": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "proposal": {
+            "$ref": "#/components/schemas/Proposal"
+          },
+          "occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "action": {
+            "type": "string"
+          },
+          "reason_for_decision": {
+            "type": "string"
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "field_comparisons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "AGREES",
+                "MISMATCH",
+                "UNCERTAIN",
+                "NO_AD"
+              ]
+            }
+          },
+          "final_items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Occurrence"
+            }
+          },
+          "match": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "scores": {
+                "type": "object",
+                "properties": {}
+              },
+              "creative_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "masked_samples": {
+                "type": "integer"
+              },
+              "methods": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              "candidates": {
+                "type": "integer"
+              }
+            }
+          },
+          "routing": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "external": {
+                "type": "string",
+                "enum": [
+                  "DISABLED"
+                ]
+              },
+              "state": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "simulation": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": "string",
+                "nullable": true
+              },
+              "suggestion": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "previous_decision": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "review_id": {
+                "type": "string"
+              },
+              "occurrence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "decided_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "simulation",
+          "state"
+        ]
+      },
+      "Proposal": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "subsecond": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "SPONSOR",
+              "PROMO",
+              "EDITORIAL",
+              "UNKNOWN"
+            ]
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "FS",
+              "LB",
+              "INT",
+              "VT",
+              "BB",
+              "IN_SCENE",
+              "RIB",
+              "JB",
+              "TB",
+              "SB",
+              "FR",
+              "SQ",
+              "BUG",
+              "POP",
+              "SC",
+              "PIP",
+              "SPOKEN",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "OVERLAY",
+              "INTEGRATION",
+              "AUDIO"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "brand_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "subsecond": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "preview_url": {
+            "type": "string"
+          },
+          "time_basis": {
+            "type": "string",
+            "enum": [
+              "RECORDING"
+            ]
+          },
+          "origin": {
+            "type": "string"
+          },
+          "transcript": {
+            "type": "string",
+            "nullable": true
+          },
+          "roman_hindi": {
+            "type": "string",
+            "nullable": true
+          },
+          "english": {
+            "type": "string",
+            "nullable": true
+          },
+          "mixed": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocr_text": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "speech_source": {
+            "type": "string",
+            "enum": [
+              "LOCAL_CACHE",
+              "LOCAL_ASR",
+              "large-v3"
+            ],
+            "nullable": true
+          },
+          "roman_needs_review": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "start_time": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                  "example": "00:15:00"
+                },
+                "end_time": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                  "example": "00:15:00"
+                }
+              }
+            }
+          },
+          "diagnostics": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string",
+                "enum": [
+                  "G6.1",
+                  "STATIONARY_OVERLAY",
+                  "MANUAL_ONLY",
+                  "NO_CONFIDENT_DETECTION"
+                ]
+              },
+              "detected": {
+                "type": "boolean"
+              },
+              "transcription": {
+                "type": "string",
+                "nullable": true
+              },
+              "speech_model": {
+                "type": "string",
+                "nullable": true
+              },
+              "transcript_id": {
+                "type": "string",
+                "nullable": true
+              },
+              "manual_selections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "annotation_id": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "start_time": {
+                      "type": "string",
+                      "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                      "example": "00:15:00"
+                    },
+                    "end_time": {
+                      "type": "string",
+                      "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                      "example": "00:15:00"
+                    }
+                  }
+                }
+              },
+              "processed_start": {
+                "type": "string",
+                "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                "example": "00:15:00"
+              },
+              "processed_end": {
+                "type": "string",
+                "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                "example": "00:15:00"
+              },
+              "detected_start": {
+                "type": "string",
+                "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                "example": "00:15:00",
+                "nullable": true
+              },
+              "detected_end": {
+                "type": "string",
+                "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                "example": "00:15:00",
+                "nullable": true
+              },
+              "scene_change_count": {
+                "type": "integer",
+                "nullable": true
+              },
+              "boundary_cues": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+                  "example": "00:15:00"
+                }
+              },
+              "audio": {
+                "type": "object",
+                "properties": {
+                  "db": {
+                    "type": "number"
+                  },
+                  "flux": {
+                    "type": "number"
+                  }
+                },
+                "nullable": true
+              },
+              "score": {
+                "type": "number",
+                "nullable": true
+              },
+              "model": {
+                "type": "string",
+                "nullable": true
+              },
+              "external_ai": {
+                "type": "string",
+                "enum": [
+                  "DISABLED"
+                ]
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cache_hit": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "simulation"
+        ]
+      },
+      "Brand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "brand_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Correction": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "SPONSOR",
+              "PROMO",
+              "EDITORIAL",
+              "UNKNOWN"
+            ]
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "FS",
+              "LB",
+              "INT",
+              "VT",
+              "BB",
+              "IN_SCENE",
+              "RIB",
+              "JB",
+              "TB",
+              "SB",
+              "FR",
+              "SQ",
+              "BUG",
+              "POP",
+              "SC",
+              "PIP",
+              "SPOKEN",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "OVERLAY",
+              "INTEGRATION",
+              "AUDIO"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "brand_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "start_time",
+          "end_time",
+          "role",
+          "track",
+          "placement",
+          "features",
+          "brand_name",
+          "product_name",
+          "product_id",
+          "evidence_ids",
+          "surface_code",
+          "ad_category",
+          "sentiment",
+          "sentiment_target",
+          "sentiment_evidence"
+        ]
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "ACCEPT_PROPOSAL",
+              "KEEP_MANUAL",
+              "EDIT",
+              "SPLIT",
+              "MERGE",
+              "REJECT",
+              "PRESERVE_PRIOR",
+              "REOPEN"
+            ]
+          },
+          "proposal_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Correction"
+            }
+          },
+          "confirm_product": {
+            "type": "boolean",
+            "description": "Admin only. Atomically confirm the edited product on the local profile."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "proposal_ids",
+          "reason"
+        ]
+      },
+      "Resolution": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state",
+          "simulation"
+        ]
+      },
+      "Occurrence": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "subsecond": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "SPONSOR",
+              "PROMO",
+              "EDITORIAL",
+              "UNKNOWN"
+            ]
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "FS",
+              "LB",
+              "INT",
+              "VT",
+              "BB",
+              "IN_SCENE",
+              "RIB",
+              "JB",
+              "TB",
+              "SB",
+              "FR",
+              "SQ",
+              "BUG",
+              "POP",
+              "SC",
+              "PIP",
+              "SPOKEN",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "OVERLAY",
+              "INTEGRATION",
+              "AUDIO"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "brand_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v2"
+            ]
+          },
+          "creative_id": {
+            "type": "string"
+          },
+          "airing_start": {
+            "type": "string"
+          },
+          "airing_end": {
+            "type": "string"
+          },
+          "airing_duration": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "simulation",
+          "state"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "properties": {}
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "LegacyTaxonomy": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "note_required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "LegacyMark": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v1"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "JB",
+                "BB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "media_version",
+          "taxonomy_version",
+          "start_time",
+          "end_time",
+          "scope",
+          "type_codes"
+        ]
+      },
+      "LegacyMarkPatch": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v1"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "JB",
+                "BB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LegacyAnnotation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "start_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "end_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "CB",
+              "ITEM",
+              "RANGE"
+            ]
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "enum": [
+              "v1"
+            ]
+          },
+          "media_version": {
+            "type": "string"
+          },
+          "type_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FS",
+                "LB",
+                "JB",
+                "BB",
+                "TB",
+                "SB",
+                "FR",
+                "SQ",
+                "BUG",
+                "POP",
+                "SC",
+                "PIP",
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "incomplete": {
+            "type": "boolean"
+          },
+          "recording_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "subsecond": {
+            "type": "boolean"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "state"
+        ]
+      },
+      "WorkerItem": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$",
+            "example": "00:15:00"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "SPONSOR",
+              "PROMO",
+              "EDITORIAL",
+              "UNKNOWN"
+            ]
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "FS",
+              "LB",
+              "INT",
+              "VT",
+              "BB",
+              "IN_SCENE",
+              "RIB",
+              "JB",
+              "TB",
+              "SB",
+              "FR",
+              "SQ",
+              "BUG",
+              "POP",
+              "SC",
+              "PIP",
+              "SPOKEN",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "OVERLAY",
+              "INTEGRATION",
+              "AUDIO"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SP",
+                "PP",
+                "BM",
+                "QR",
+                "PR",
+                "ST",
+                "OT",
+                "UNK"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "brand_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "product_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surface_code": {
+            "type": "string",
+            "enum": [
+              "LAPTOP",
+              "STUDIO_WALL",
+              "JERSEY",
+              "OTHER"
+            ],
+            "nullable": true
+          },
+          "ad_category": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_BRAND",
+              "GOVERNMENT",
+              "TEASER"
+            ],
+            "nullable": true
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL"
+            ],
+            "nullable": true
+          },
+          "sentiment_target": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentiment_evidence": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "start_time",
+          "end_time",
+          "duration",
+          "role",
+          "placement",
+          "track",
+          "features",
+          "brand_name",
+          "product_name",
+          "evidence_ids",
+          "surface_code",
+          "ad_category",
+          "sentiment",
+          "sentiment_target",
+          "sentiment_evidence"
+        ],
+        "additionalProperties": false
+      },
+      "WorkerResult": {
+        "type": "object",
+        "properties": {
+          "time_basis": {
+            "type": "string",
+            "enum": [
+              "RECORDING",
+              "CLIP"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "NEEDS_NEXT",
+              "NEEDS_PREVIOUS",
+              "SPLIT",
+              "MERGE",
+              "REVIEW"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkerItem"
+            }
+          }
+        },
+        "required": [
+          "time_basis",
+          "decision",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "ConfirmProduct": {
+        "type": "object",
+        "properties": {
+          "brand_name": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "brand_name",
+          "product_name",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "QCSummary": {
+        "type": "object",
+        "properties": {
+          "recording_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "qc_revision": {
+            "type": "string"
+          },
+          "python_count": {
+            "type": "integer"
+          },
+          "approved_count": {
+            "type": "integer"
+          },
+          "corrected_count": {
+            "type": "integer"
+          },
+          "rejected_count": {
+            "type": "integer"
+          },
+          "pending_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReportInput": {
+        "type": "object",
+        "properties": {
+          "recording_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "brand_id": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "coverage_scope": {
+            "type": "string",
+            "enum": [
+              "SELECTED_ONLY",
+              "FULL_RECORDING",
+              "PARTIAL"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string"
+          },
+          "programme_name": {
+            "type": "string"
+          },
+          "creative_id": {
+            "type": "string"
+          },
+          "placement": {
+            "type": "string"
+          },
+          "surface_code": {
+            "type": "string"
+          },
+          "ad_category": {
+            "type": "string"
+          },
+          "sentiment": {
+            "type": "string"
+          },
+          "sentiment_target": {
+            "type": "string"
+          },
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "description": "QC only. Inclusive recording start date in its local time zone."
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date",
+            "description": "QC only. Inclusive recording start date in its local time zone."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "EXPRESS_XLSX",
+              "AUDIT_CSV",
+              "BEFORE_QC",
+              "AFTER_QC",
+              "BEFORE_QC_CSV",
+              "AFTER_QC_CSV"
+            ]
+          },
+          "qa": {
+            "type": "boolean"
+          },
+          "include_unresolved": {
+            "type": "boolean"
+          },
+          "approved_for_viewers": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recording_ids",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "Analytics": {
+        "type": "object",
+        "properties": {
+          "recording_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "marked_time": {
+                "type": "string"
+              },
+              "unique_selected_time": {
+                "type": "string"
+              },
+              "summed_ad_time": {
+                "type": "string"
+              },
+              "any_ad_visible": {
+                "type": "string"
+              },
+              "main_track_coverage": {
+                "type": "string"
+              }
+            }
+          },
+          "coverage_scope": {
+            "type": "string",
+            "enum": [
+              "SELECTED_ONLY",
+              "FULL_RECORDING",
+              "PARTIAL"
+            ]
+          },
+          "verified_count": {
+            "type": "integer"
+          },
+          "unresolved_export_count": {
+            "type": "integer"
+          },
+          "groups": {
+            "type": "object",
+            "properties": {}
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recording_id": {
+                  "type": "string"
+                },
+                "fully_reviewed": {
+                  "type": "boolean"
+                },
+                "unresolved": {
+                  "type": "integer"
+                },
+                "failed_jobs": {
+                  "type": "integer"
+                },
+                "waiting_context": {
+                  "type": "integer"
+                },
+                "processing": {
+                  "type": "integer"
+                },
+                "reviewed_selection": {
+                  "type": "string"
+                },
+                "window": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "totals": {
+                  "type": "object",
+                  "properties": {
+                    "marked_time": {
+                      "type": "string"
+                    },
+                    "unique_selected_time": {
+                      "type": "string"
+                    },
+                    "summed_ad_time": {
+                      "type": "string"
+                    },
+                    "any_ad_visible": {
+                      "type": "string"
+                    },
+                    "main_track_coverage": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Occurrence"
+            }
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "recording_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "simulation": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "marked_time": {
+                "type": "string"
+              },
+              "unique_selected_time": {
+                "type": "string"
+              },
+              "summed_ad_time": {
+                "type": "string"
+              },
+              "any_ad_visible": {
+                "type": "string"
+              },
+              "main_track_coverage": {
+                "type": "string"
+              }
+            }
+          },
+          "coverage_scope": {
+            "type": "string",
+            "enum": [
+              "SELECTED_ONLY",
+              "FULL_RECORDING",
+              "PARTIAL"
+            ]
+          },
+          "verified_count": {
+            "type": "integer"
+          },
+          "unresolved_export_count": {
+            "type": "integer"
+          },
+          "groups": {
+            "type": "object",
+            "properties": {}
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recording_id": {
+                  "type": "string"
+                },
+                "fully_reviewed": {
+                  "type": "boolean"
+                },
+                "unresolved": {
+                  "type": "integer"
+                },
+                "failed_jobs": {
+                  "type": "integer"
+                },
+                "waiting_context": {
+                  "type": "integer"
+                },
+                "processing": {
+                  "type": "integer"
+                },
+                "reviewed_selection": {
+                  "type": "string"
+                },
+                "window": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "totals": {
+                  "type": "object",
+                  "properties": {
+                    "marked_time": {
+                      "type": "string"
+                    },
+                    "unique_selected_time": {
+                      "type": "string"
+                    },
+                    "summed_ad_time": {
+                      "type": "string"
+                    },
+                    "any_ad_visible": {
+                      "type": "string"
+                    },
+                    "main_track_coverage": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "scope_id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "qc_revision": {
+            "type": "string"
+          },
+          "python_count": {
+            "type": "integer"
+          },
+          "approved_count": {
+            "type": "integer"
+          },
+          "corrected_count": {
+            "type": "integer"
+          },
+          "rejected_count": {
+            "type": "integer"
+          },
+          "pending_count": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "READY",
+              "FAILED"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "EXPRESS_XLSX",
+              "AUDIT_CSV",
+              "BEFORE_QC",
+              "AFTER_QC",
+              "BEFORE_QC_CSV",
+              "AFTER_QC_CSV"
+            ]
+          },
+          "qa": {
+            "type": "boolean"
+          },
+          "download_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "error": {
+            "type": "object",
+            "properties": {},
+            "nullable": true
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ReportInput"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "dai_session"
+      }
+    }
+  }
+}

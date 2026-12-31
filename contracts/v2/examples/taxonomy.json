@@ -1,0 +1,255 @@
+{
+  "version": "v2",
+  "scopes": [
+    {
+      "code": "CB",
+      "label": "Commercial Break",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "ITEM",
+      "label": "Single Item",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "RANGE",
+      "label": "Inspect Range",
+      "active": true,
+      "requires_note": false
+    }
+  ],
+  "positions": [
+    {
+      "code": "FS",
+      "label": "Full Screen",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "LB",
+      "label": "L-Band",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "INT",
+      "label": "Interstitial",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "VT",
+      "label": "Vertical Bar / Tower",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "BB",
+      "label": "Bottom Bar / Aston",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "IN_SCENE",
+      "label": "In-Content",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "RIB",
+      "label": "Ribbon / Top Expand-Close",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "JB",
+      "label": "J-Band",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "TB",
+      "label": "Top Band",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "SB",
+      "label": "Side Band",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "FR",
+      "label": "Frame",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "SQ",
+      "label": "Squeeze-Back",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "BUG",
+      "label": "Corner Logo",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "POP",
+      "label": "Pop-Up",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "SC",
+      "label": "Branded Scroller",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "PIP",
+      "label": "Picture-in-Picture",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "SPOKEN",
+      "label": "Spoken",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "OTHER",
+      "label": "Other Position",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "UNKNOWN",
+      "label": "Unknown Position",
+      "active": true,
+      "requires_note": false
+    }
+  ],
+  "surfaces": [
+    {
+      "code": "LAPTOP",
+      "label": "Laptop",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "STUDIO_WALL",
+      "label": "Studio Wall",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "JERSEY",
+      "label": "Jersey",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "OTHER",
+      "label": "Other",
+      "active": true,
+      "requires_note": false
+    }
+  ],
+  "types": [
+    {
+      "code": "SP",
+      "label": "Sponsorship",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "PP",
+      "label": "Product Placement",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "BM",
+      "label": "Brand Mention",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "QR",
+      "label": "QR Graphic",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "PR",
+      "label": "Promo",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "ST",
+      "label": "Studio Branding",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "OT",
+      "label": "Other",
+      "active": true,
+      "requires_note": true
+    },
+    {
+      "code": "UNK",
+      "label": "Uncertain",
+      "active": true,
+      "requires_note": false
+    }
+  ],
+  "ad_categories": [
+    {
+      "code": "PRODUCT_BRAND",
+      "label": "Product Ad / Brand",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "GOVERNMENT",
+      "label": "Government Ad",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "TEASER",
+      "label": "Teaser (Brand Pre-Launch)",
+      "active": true,
+      "requires_note": false
+    }
+  ],
+  "sentiments": [
+    {
+      "code": "POSITIVE",
+      "label": "Positive",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "NEGATIVE",
+      "label": "Negative",
+      "active": true,
+      "requires_note": false
+    },
+    {
+      "code": "NEUTRAL",
+      "label": "Neutral",
+      "active": true,
+      "requires_note": false
+    }
+  ]
+}

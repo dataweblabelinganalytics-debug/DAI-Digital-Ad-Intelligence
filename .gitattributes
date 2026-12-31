@@ -1,0 +1,3 @@
+# Preserve versioned detector inputs and file checksums across Windows checkouts.
+* -text
+*.xlsx binary

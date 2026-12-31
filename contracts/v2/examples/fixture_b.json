@@ -1,0 +1,45 @@
+{
+  "simulation": true,
+  "marks": [
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:01:55",
+      "end_time": "00:02:00",
+      "type_codes": [],
+      "incomplete": true,
+      "position_codes": [
+        "FS"
+      ]
+    },
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:02:00",
+      "end_time": "00:02:10",
+      "type_codes": [],
+      "position_codes": [
+        "FS"
+      ]
+    },
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:03:00",
+      "end_time": "00:03:15",
+      "type_codes": [],
+      "position_codes": [
+        "FS"
+      ]
+    }
+  ],
+  "expected": {
+    "stage": "NEEDS_NEXT",
+    "occurrences": 2,
+    "product_id": "P001",
+    "duration": "00:00:15"
+  }
+}

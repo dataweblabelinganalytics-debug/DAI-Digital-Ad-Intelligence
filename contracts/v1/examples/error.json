@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "INVALID_INTERVAL",
+    "message": "Choose an end after the start and within the recording.",
+    "fields": {
+      "end_time": "Check the out point."
+    },
+    "request_id": "req_45",
+    "retryable": false
+  }
+}

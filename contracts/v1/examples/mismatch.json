@@ -1,0 +1,40 @@
+{
+  "id": "rev_01",
+  "revision": 1,
+  "state": "OPEN",
+  "recording_id": "rec_01",
+  "annotation_ids": [
+    "ann_01",
+    "ann_02"
+  ],
+  "manual": {
+    "annotation_id": "ann_02",
+    "type_codes": [
+      "BB"
+    ]
+  },
+  "comparison": "MISMATCH",
+  "origin": "MOCK",
+  "reason": "The lower strip and left panel show the same creative.",
+  "proposal": {
+    "id": "prop_01",
+    "decision": "REVIEW",
+    "track": "OVERLAY",
+    "role": "COMMERCIAL",
+    "placement": "LB",
+    "features": [],
+    "start_time": "00:08:20",
+    "end_time": "00:08:30",
+    "duration": "00:00:10",
+    "brand_name": "Goldiee",
+    "product_name": "Garam Masala",
+    "product_id": "P001",
+    "evidence_ids": [
+      "ev_01",
+      "ev_02"
+    ]
+  },
+  "simulation": true,
+  "job_id": "job_01",
+  "occurrence_ids": []
+}

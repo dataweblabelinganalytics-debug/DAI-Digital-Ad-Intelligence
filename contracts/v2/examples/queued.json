@@ -1,0 +1,12 @@
+{
+  "id": "sub_01",
+  "state": "QUEUED",
+  "mode": "OFFLINE",
+  "job_ids": [
+    "job_01"
+  ],
+  "summed_duration": "00:03:10",
+  "unique_duration": "00:03:00",
+  "simulation": true,
+  "revision": 1
+}

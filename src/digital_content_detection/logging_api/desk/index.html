@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAI · Logging desk</title><link rel="stylesheet" href="/desk/desk.css"><script defer src="/desk/desk.js"></script></head>
+<body>
+<header><div class="wrap row"><strong class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5142db"/><path d="M8 13v8m6-14v20m6-17v14m6-10v6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>DAI</strong>
+<nav><button class="active" id="log">Logging desk</button><button id="queue">Review <b id="badge">0</b></button><button id="reports">Reports</button></nav>
+<span class="spacer"></span><span id="mode">Connecting…</span><button class="primary" id="new">＋ New recording</button></div></header>
+<main class="wrap">
+<section id="title" class="row"><div><small id="meta">DIGITAL AD INTELLIGENCE</small><select id="recordings" aria-label="Recording"></select></div>
+<span class="spacer"></span><span id="status"></span><button id="refresh">↻ Refresh</button></section>
+<section id="empty" class="panel">Select an MP4 or MKV with New recording to begin.</section>
+<div id="work" hidden>
+<div id="studio">
+<div class="left">
+<section class="panel player">
+<div id="picture"><video controls preload="metadata" playsinline id="video"></video><img alt="Exact frame" hidden id="still"><canvas hidden id="draw"></canvas></div>
+<div class="row tools"><button id="play" title="Space">▶ Play</button><output id="clock">00:00:00</output><span id="length"></span><span class="spacer"></span><button id="prev" title="Previous frame">‹ Frame</button><button id="next" title="Next frame">Frame ›</button><select aria-label="Playback speed" id="speed"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option><option>4</option><option>8</option></select>×</div>
+<div class="row tools" id="areas"><button id="box">▧ Draw region</button><button id="undo">Undo region</button><span id="regions"></span><span class="spacer"></span><span id="frameInfo"></span></div>
+</section>
+<section class="panel list"><div class="row"><h2 id="listTitle">Saved marks</h2><select id="qcFilter" aria-label="Review status" hidden><option value="OPEN">Pending</option><option value="REJECT">Rejected</option></select><span class="spacer"></span><label id="showDeleted"><input id="deleted" type="checkbox"> Show removed</label></div>
+<div id="timeline"></div><div id="list"></div>
+<div id="send"><div class="row"><span id="selected"></span><span class="spacer"></span><button id="analyse">Offline analysis</button><button class="primary" id="submit">Manual review →</button></div>
+<p>Manual review needs one position per complete item. Use offline analysis for breaks, ranges or incomplete clips.</p></div></section>
+<details class="panel"><summary>Processing jobs</summary><div id="jobs"></div></details>
+</div>
+<section class="panel form">
+<div class="row"><h2 id="heading">New mark</h2><span class="spacer"></span><button id="reset">Reset</button></div>
+<form id="editor">
+<div id="markFields">
+<div class="switch"><label><input name="scope" type="radio" value="ITEM" checked>Single item</label><label><input name="scope" type="radio" value="CB">Ad break</label><label><input name="scope" type="radio" value="RANGE">Range</label></div>
+<div class="row"><label class="grow">Start<input id="start" required value="00:00:00"></label><label class="grow">End<input id="end" required placeholder="HH:MM:SS"></label></div>
+<div class="row"><button type="button" class="grow" id="in">Set start <kbd>S</kbd></button><button class="grow" type="button" id="out">Set end <kbd>E</kbd></button></div>
+<label><input id="incomplete" type="checkbox"> Clip continues beyond this mark</label>
+</div>
+<div id="reviewFields" hidden><p id="proposal"></p><details id="support"><summary>Evidence and transcript</summary><p id="details"></p></details>
+<label>Verified content type<select id="role"><option value="">Choose type</option><option disabled value="UNKNOWN">Unclassified — review required</option><option value="COMMERCIAL">Commercial</option><option value="SPONSOR">Sponsor</option><option value="PROMO">Promo</option><option value="EDITORIAL">Editorial</option></select></label>
+<div class="row"><label class="grow">Brand<input id="brand"></label><label class="grow">Product / variant<input id="product"></label></div>
+<label id="mapLabel"><input type="checkbox" id="map"> Confirm this brand &amp; product in catalog</label></div>
+<label>Ad position<select id="position"></select></label>
+<label id="surfaceBox">In-content surface<select id="surface"></select></label>
+<div id="featureBox"><label>Additional tags</label><div id="features"></div></div>
+<div class="row"><label class="grow">Ad category<select id="category"></select></label><label class="grow">Sentiment<select id="sentiment"></select></label></div>
+<div id="assessment"><label>Sentiment target<input id="target"></label><label>Supporting words<input id="evidence"></label></div>
+<label><span id="noteLabel">Notes · optional</span><textarea rows="2" maxlength="1000" id="note" placeholder="Add context or Roman Hindi notes"></textarea></label>
+<button type="button" id="preserve" hidden>Keep prior decision</button>
+<div class="row"><button type="button" id="reopen" hidden>Reopen rejection</button><button type="button" id="reject" hidden>Reject</button><button class="primary grow" id="save">Save mark</button></div>
+</form>
+</section></div>
+<section class="panel" id="results" hidden>
+<div class="row qcRow"><h2>Quality review</h2><span class="spacer"></span>
+<label>Recordings<select id="qcScope"><option value="current">Current recording</option><option value="all">All ready recordings</option></select></label>
+<label>From date<input type="date" id="qcFrom"></label><label>Through date<input type="date" id="qcTo"></label>
+<button id="clearDates">Clear dates</button></div>
+<p id="qcScopeNote" role="status"></p>
+<div id="qcCounts" aria-live="polite"></div>
+<div class="row qcRow"><label>File format<select id="qcFormat"><option value="">Excel (.xlsx)</option><option value="_CSV">CSV (.csv)</option></select></label>
+<button class="primary" id="beforeQc" disabled>Download RAW Report</button><button id="afterQc" disabled>Download After QC Report</button></div>
+<div id="qcDownloads"></div>
+<div class="row"><h2>Verified results</h2><span class="spacer"></span><button id="qa">QA CSV + pending</button><button id="csv">Audit CSV</button><button id="excel" class="primary">↓ Express Excel</button></div>
+<div id="filters" class="row"></div><div id="metrics"></div><p id="coverage"></p><div id="table"></div><div id="download"></div></section>
+</div>
+<footer>Digital Ad Intelligence &nbsp; / &nbsp; Local testing workspace &nbsp; · &nbsp; External AI off</footer></main>
+<dialog id="upload"><form id="import"><div class="row"><h2>New recording</h2><span class="spacer"></span><button type="button" id="close">Close</button></div>
+<label>Local MP4 or MKV<input id="file" required type="file" accept=".mp4,.mkv"></label>
+<label>Recording title<input id="name" required></label>
+<label>Source<select id="source"></select></label>
+<div id="addSource" hidden><label>Platform<select id="platform"><option>TV</option><option>IPTV</option><option>OTT</option><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>Web</option><option>App</option><option>Sports</option><option>Podcast</option><option>Event</option><option>Digital display</option><option>Other</option></select></label><div class="row"><label>Source name<input id="station"></label><label>Code<input id="code"></label></div></div>
+<div class="row"><label>Language<input id="language" required value="hi"></label><label>Time zone<input id="timezone" required value="Asia/Kolkata"></label></div>
+<label>Recording start in UTC · optional<input id="recordingStart" type="datetime-local" step="1"></label>
+<label>Programme · optional<input id="programme"></label>
+<label><input type="checkbox" id="distinct"> This is a distinct airing of a previous upload</label>
+<button class="primary" id="uploadBtn">Upload locally</button><p id="uploadMsg" role="alert"></p></form></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

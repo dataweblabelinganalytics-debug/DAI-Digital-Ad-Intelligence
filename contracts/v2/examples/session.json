@@ -1,0 +1,32 @@
+{
+  "user": {
+    "id": "demo",
+    "name": "demo",
+    "role": "admin"
+  },
+  "workspace_id": "ws_demo",
+  "permissions": [
+    "can_upload",
+    "can_tag",
+    "can_submit",
+    "can_review",
+    "can_admin",
+    "can_read",
+    "can_export"
+  ],
+  "capabilities": {
+    "live_enabled": false,
+    "frame_lookup": true,
+    "processing_mode": "OFFLINE",
+    "upload_extensions": [
+      ".mp4",
+      ".mkv"
+    ],
+    "max_upload_bytes": 2147483648,
+    "external_ai": false,
+    "reports": true,
+    "resumable": false
+  },
+  "csrf_token": "mock-only",
+  "simulation": true
+}

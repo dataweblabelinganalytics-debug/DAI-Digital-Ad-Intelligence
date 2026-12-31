@@ -1,0 +1,9 @@
+{
+  "recording_ids": [
+    "rec_01"
+  ],
+  "format": "AUDIT_CSV",
+  "coverage_scope": "SELECTED_ONLY",
+  "qa": true,
+  "include_unresolved": true
+}

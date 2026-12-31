@@ -1,0 +1,55 @@
+{
+  "id": "rev_01",
+  "revision": 1,
+  "state": "OPEN",
+  "recording_id": "rec_01",
+  "annotation_ids": [
+    "ann_01",
+    "ann_02"
+  ],
+  "manual": {
+    "annotation_id": "ann_02",
+    "type_codes": [],
+    "position_codes": [
+      "BB"
+    ],
+    "surface_code": null,
+    "ad_category": "PRODUCT_BRAND",
+    "sentiment": "NEUTRAL",
+    "sentiment_target": "Goldiee",
+    "sentiment_evidence": "Only the brand and product name are shown."
+  },
+  "comparison": "MISMATCH",
+  "origin": "MOCK",
+  "reason": "The lower strip and left panel show the same creative.",
+  "proposal": {
+    "id": "prop_01",
+    "decision": "REVIEW",
+    "track": "OVERLAY",
+    "role": "COMMERCIAL",
+    "placement": "LB",
+    "features": [],
+    "start_time": "00:08:20",
+    "end_time": "00:08:30",
+    "duration": "00:00:10",
+    "brand_name": "Goldiee",
+    "product_name": "Garam Masala",
+    "product_id": "P001",
+    "evidence_ids": [
+      "ev_01",
+      "ev_02"
+    ],
+    "surface_code": null,
+    "ad_category": "PRODUCT_BRAND",
+    "sentiment": "NEUTRAL",
+    "sentiment_target": "Goldiee",
+    "sentiment_evidence": "Only the brand and product name are shown."
+  },
+  "field_comparisons": {
+    "placement": "MISMATCH",
+    "ad_category": "AGREES",
+    "sentiment": "AGREES"
+  },
+  "simulation": true,
+  "taxonomy_version": "v2"
+}

@@ -1,0 +1,68 @@
+{
+  "simulation": true,
+  "marks": [
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:00:00",
+      "end_time": "00:01:00",
+      "type_codes": [
+        "BM"
+      ],
+      "position_codes": []
+    },
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:00:10",
+      "end_time": "00:00:25",
+      "type_codes": [],
+      "regions": [
+        {
+          "group": "g1",
+          "x": 0,
+          "y": 0.82,
+          "w": 1,
+          "h": 0.18
+        },
+        {
+          "group": "g1",
+          "x": 0,
+          "y": 0,
+          "w": 0.12,
+          "h": 0.82
+        }
+      ],
+      "position_codes": [
+        "LB"
+      ]
+    },
+    {
+      "media_version": "mv_01",
+      "taxonomy_version": "v2",
+      "scope": "ITEM",
+      "start_time": "00:00:15",
+      "end_time": "00:00:30",
+      "type_codes": [
+        "SP"
+      ],
+      "position_codes": [
+        "TB"
+      ]
+    }
+  ],
+  "expected": {
+    "occurrences": 3,
+    "product_ids": [
+      null,
+      "P001",
+      null
+    ],
+    "main": "00:01:00",
+    "summed_ads": "00:00:30",
+    "unique_ads": "00:00:20",
+    "summed_rows": "00:01:30"
+  }
+}

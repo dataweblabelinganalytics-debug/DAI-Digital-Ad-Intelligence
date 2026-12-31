@@ -1,0 +1,14 @@
+{
+  "recording_id": "rec_01",
+  "items": [
+    {
+      "annotation_id": "ann_01",
+      "revision": 1
+    },
+    {
+      "annotation_id": "ann_02",
+      "revision": 1
+    }
+  ],
+  "mode": "MANUAL"
+}

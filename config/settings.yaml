@@ -1,0 +1,149 @@
+paths:
+  input: input_videos
+  output: output
+  work: work
+  logs: logs
+  template: templates/Template.xlsx
+  database: output/dcds.sqlite3
+  sources: config/sources.yaml
+  manifest: config/input_manifest.json
+
+media:
+  recursive: true
+  ffmpeg_timeout_seconds: 1800
+  ffprobe_timeout_seconds: 120
+  audio_stream_index: null # global ffprobe stream index; null selects the first audio stream
+  sample_rate: 16000
+  channels: 1
+
+processing:
+  device: cpu
+  compute_type: int8
+  language: null
+  clock_mode: elapsed
+
+transcription:
+  provider: faster_whisper
+  model: large-v3
+  language: auto
+  task: transcribe
+  require_word_timestamps: true
+  require_segment_timestamps: true
+  max_concurrent_videos: 1
+  cache: true
+  resume: true
+  force_reprocess: false
+  output_directory: transcription
+  chunk_duration_seconds: 0
+  local_chunk_duration_seconds: 1800
+  chunk_overlap_seconds: 2
+  max_audio_duration_seconds: null
+  max_cloud_audio_bytes: null
+  max_retries: 3
+  request_timeout_seconds: 120
+  poll_interval_seconds: 3
+  max_poll_seconds: 7200
+  auto_fallback: false
+  allow_cloud: false
+  allow_paid: false
+  provider_hard_spending_limit_configured: false
+  free_quota_max_minutes: 0
+  whisper:
+    device: cpu
+    compute_type: int8
+    cpu_threads: 2
+    num_workers: 1
+    beam_size: 5
+    vad_filter: true
+    vad_parameters:
+      min_silence_duration_ms: 160
+    model_cache_directory: work/models
+    local_files_only: true
+    model_revision: null
+  providers:
+    assemblyai:
+      model: universal-2
+      diarization: false
+    deepgram:
+      model: nova-3
+      language: null
+      diarization: false
+      mip_opt_out: true
+    sarvam:
+      model: saaras:v4
+      language_code: null
+      timestamp_granularity: word
+      mode: transcribe
+    groq:
+      model: whisper-large-v3-turbo
+      language: null
+    openai:
+      model: whisper-1
+      language: null
+    google:
+      project_id: null
+      location: us-central1
+      recognizer: _
+      model: long
+      language_codes: []
+    azure:
+      endpoint: null
+      region: null
+      locale: null
+      api_version: 2025-10-15
+
+logging:
+  log_transcript_text: false
+
+models:
+  asr_name: null
+  asr_path: null
+  segmentation_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  segmentation_path: null
+
+segmentation:
+  enabled: true
+  strategy: hybrid # hybrid, semantic, lexical
+  sensitivity: balanced # conservative, balanced, sensitive
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  model_revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+  backend: onnx # onnx or torch; no automatic backend switch
+  device: cpu
+  cpu_threads: 2
+  batch_size: 8
+  model_cache_directory: work/models/segmentation
+  embedding_cache_directory: work/cache/segmentation_embeddings
+  local_files_only: false
+  target_unit_seconds: 10
+  max_unit_seconds: 20
+  left_context_units: 3
+  right_context_units: 3
+  normalize_unicode: NFC
+  strip_punctuation: false
+  speech_gap_threshold_seconds: 2
+  short_segment_review_seconds: 3
+  weights:
+    semantic: 0.50
+    lexical: 0.15
+    transition: 0.25
+    gap: 0.10
+  thresholds:
+    conservative: 0.68
+    balanced: 0.54
+    sensitive: 0.42
+  strong_transition_threshold: 0.80
+  contextual_support_threshold: 0.30
+  auto_fallback: false
+  cache: true
+  resume: true
+  force_reprocess: false
+  include_context_units: 3
+  max_concurrent_videos: 1
+  transition_phrases_file: config/transition_phrases.yaml
+  punctuation_handling: preserve
+
+ai:
+  enabled: false
+  provider: null
+  model: null
+  api_key_env: DCDS_API_KEY

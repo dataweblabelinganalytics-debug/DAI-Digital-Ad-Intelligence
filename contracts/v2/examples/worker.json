@@ -1,0 +1,45 @@
+{
+  "time_basis": "RECORDING",
+  "decision": "REVIEW",
+  "items": [
+    {
+      "start_time": "00:08:15",
+      "end_time": "00:08:35",
+      "duration": "00:00:20",
+      "role": "COMMERCIAL",
+      "placement": "FS",
+      "track": "MAIN",
+      "features": [],
+      "brand_name": null,
+      "product_name": null,
+      "evidence_ids": [
+        "ev_03"
+      ],
+      "surface_code": null,
+      "ad_category": null,
+      "sentiment": null,
+      "sentiment_target": null,
+      "sentiment_evidence": null
+    },
+    {
+      "start_time": "00:08:20",
+      "end_time": "00:08:30",
+      "duration": "00:00:10",
+      "role": "COMMERCIAL",
+      "placement": "LB",
+      "track": "OVERLAY",
+      "features": [],
+      "brand_name": "Goldiee",
+      "product_name": "Garam Masala",
+      "evidence_ids": [
+        "ev_01",
+        "ev_02"
+      ],
+      "surface_code": null,
+      "ad_category": "PRODUCT_BRAND",
+      "sentiment": "NEUTRAL",
+      "sentiment_target": "Goldiee",
+      "sentiment_evidence": "Only the brand and product name are shown."
+    }
+  ]
+}

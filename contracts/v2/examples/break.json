@@ -1,0 +1,19 @@
+{
+  "media_version": "mv_01",
+  "taxonomy_version": "v2",
+  "scope": "CB",
+  "start_time": "00:08:15",
+  "end_time": "00:11:15",
+  "type_codes": [],
+  "regions": [],
+  "note": "Check all individual spots and any simultaneous bands.",
+  "position_codes": [
+    "FS",
+    "LB"
+  ],
+  "surface_code": null,
+  "ad_category": null,
+  "sentiment": null,
+  "sentiment_target": null,
+  "sentiment_evidence": null
+}

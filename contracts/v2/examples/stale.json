@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "STALE_REVISION",
+    "message": "Reload the current revision before reapplying changes.",
+    "fields": {},
+    "request_id": "req_demo",
+    "retryable": false
+  }
+}

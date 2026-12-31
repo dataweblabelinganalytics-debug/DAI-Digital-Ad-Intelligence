@@ -1,0 +1,14 @@
+{
+  "id": "job_01",
+  "submission_id": "sub_01",
+  "state": "REVIEW_REQUIRED",
+  "stage": "VERIFY_PLACEMENT",
+  "elapsed": "00:00:08",
+  "progress_pct": null,
+  "review_ids": [
+    "rev_01"
+  ],
+  "error": null,
+  "simulation": true,
+  "revision": 1
+}

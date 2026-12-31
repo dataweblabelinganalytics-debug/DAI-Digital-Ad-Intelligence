@@ -1,0 +1,9 @@
+{
+  "id": "rev_01",
+  "state": "RESOLVED",
+  "revision": 2,
+  "occurrence_ids": [
+    "occ_01"
+  ],
+  "simulation": true
+}

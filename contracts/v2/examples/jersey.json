@@ -1,0 +1,20 @@
+{
+  "media_version": "mv_01",
+  "taxonomy_version": "v2",
+  "scope": "ITEM",
+  "start_time": "00:18:00",
+  "end_time": "00:18:08",
+  "position_codes": [
+    "IN_SCENE"
+  ],
+  "surface_code": "JERSEY",
+  "type_codes": [
+    "PP"
+  ],
+  "ad_category": null,
+  "sentiment": null,
+  "sentiment_target": null,
+  "sentiment_evidence": null,
+  "regions": [],
+  "note": "Visible jersey mark. Verify whether this is a placement."
+}

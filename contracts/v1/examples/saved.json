@@ -1,0 +1,32 @@
+{
+  "id": "ann_02",
+  "recording_id": "rec_01",
+  "media_version": "mv_01",
+  "taxonomy_version": "v1",
+  "scope": "ITEM",
+  "start_time": "00:08:20",
+  "end_time": "00:08:30",
+  "start_ref": null,
+  "end_ref": null,
+  "duration": "00:00:10",
+  "type_codes": [
+    "BB"
+  ],
+  "regions": [
+    {
+      "group": "g1",
+      "x": 0.0,
+      "y": 0.82,
+      "w": 1.0,
+      "h": 0.18
+    }
+  ],
+  "note": null,
+  "state": "SAVED",
+  "revision": 1,
+  "created_by": "demo",
+  "warnings": [
+    "OVERLAPS_BREAK"
+  ],
+  "subsecond": false
+}

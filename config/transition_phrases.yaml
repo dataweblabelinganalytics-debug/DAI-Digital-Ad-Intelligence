@@ -1,0 +1,72 @@
+version: "1"
+# Boundary cues only. A cue without contextual support cannot accept a boundary.
+phrases:
+  - text: moving on to our next topic
+    language: en
+    kind: topic_transition
+  - text: let's talk about something else
+    language: en
+    kind: topic_transition
+  - text: we will be right back
+    language: en
+    kind: break_transition
+  - text: we'll be right back
+    language: en
+    kind: break_transition
+  - text: now back to our discussion
+    language: en
+    kind: return_transition
+  - text: this video is sponsored by
+    language: en
+    kind: sponsor_transition
+  - text: today's sponsor
+    language: en
+    kind: sponsor_transition
+  - text: use the promo code
+    language: en
+    kind: promotion_transition
+  - text: available now
+    language: en
+    kind: promotion_transition
+  - text: shop now
+    language: en
+    kind: promotion_transition
+  - text: buy now
+    language: en
+    kind: promotion_transition
+  - text: अब बात करते हैं
+    language: hi
+    kind: topic_transition
+  - text: चलिए आगे बढ़ते हैं
+    language: hi
+    kind: topic_transition
+  - text: एक छोटे से ब्रेक के बाद
+    language: hi
+    kind: break_transition
+  - text: अब लौटते हैं
+    language: hi
+    kind: return_transition
+  - text: अगली खबर
+    language: hi
+    kind: topic_transition
+  - text: इस वीडियो के स्पॉन्सर हैं
+    language: hi
+    kind: sponsor_transition
+  - text: अभी खरीदें
+    language: hi
+    kind: promotion_transition
+  - text: आज का ऑफर
+    language: hi
+    kind: promotion_transition
+  - text: ab baat karte hain
+    language: hi-Latn
+    kind: topic_transition
+  - text: chaliye aage badhte hain
+    language: hi-Latn
+    kind: topic_transition
+  - text: ek chhote se break ke baad
+    language: hi-Latn
+    kind: break_transition
+  - text: is video ke sponsor hain
+    language: hi-Latn
+    kind: sponsor_transition

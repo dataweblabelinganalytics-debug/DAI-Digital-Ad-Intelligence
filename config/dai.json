@@ -1,0 +1,37 @@
+{
+  "step_ms": 1000,
+  "channels": {
+    "49efda54ac71bd0c2abac342dd3fc7ea6fc4f6dbce629e0d40693db4e760617f": {
+      "channel": "Aaj Tak",
+      "language": "hi"
+    }
+  },
+  "schedules": [],
+  "catalog": [
+    {
+      "pattern": "vrinda life",
+      "brand": "Vrinda Life"
+    },
+    {
+      "pattern": "bank of maharash",
+      "brand": "Bank of Maharashtra"
+    },
+    {
+      "pattern": "devsutra",
+      "brand": "Devsutra"
+    },
+    {
+      "pattern": "aloevera kanti",
+      "product": "Aloevera Kanti"
+    },
+    {
+      "pattern": "goldiee garam masala",
+      "brand": "Goldiee",
+      "product": "Garam Masala"
+    },
+    {
+      "pattern": "tata motors",
+      "brand": "Tata Motors"
+    }
+  ]
+}
