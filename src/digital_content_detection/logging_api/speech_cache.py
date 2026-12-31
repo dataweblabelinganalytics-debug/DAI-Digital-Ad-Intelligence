@@ -111,10 +111,20 @@ def transcribe(path,home,rec,lo,hi,*,cfg=None,progress=None):
     folder.mkdir(parents=True,exist_ok=True)
     rows=[]
     with exclusive(folder):
-        for file in sorted(folder.glob('asr_*.json')):
+        # A migrated managed preview already used the recording's zero-based
+        # clock. The source seek offset applies only to new direct-file decodes.
+        # Keep sealed preview packets intact and require the exact old identity.
+        sources=[(folder,ident)]
+        if rec.get('_aligned_preview_cache') and rec.get('_audio_offset'):
+            legacy=dict(ident,configuration={k:v for k,v in cfg.items() if k!='offset'})
+            previous=home/'speech'/key(legacy)
+            if previous.is_dir():
+                sources.append((checked(previous),legacy))
+        for file,expected in [(f,identity) for source,identity in sources
+                              for f in sorted(source.glob('asr_*.json'))]:
             try:
                 entry=json.loads(checked(file).read_text(encoding='utf8'))
-                if entry.pop('seal')!=key(entry) or entry['identity']!=ident:
+                if entry.pop('seal')!=key(entry) or entry['identity']!=expected:
                     continue
                 if entry.get('state')!='MISSING_AUDIO' and entry['lo']<hi and entry['hi']>lo:
                     rows.append(entry)

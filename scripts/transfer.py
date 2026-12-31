@@ -4,6 +4,11 @@ import argparse, base64, collections, ctypes, getpass, hashlib, io, json, os, re
 import secrets, sqlite3, subprocess, sys, time, zipfile
 from datetime import datetime, timezone
 from contextlib import closing
+# Same fallback as phase1.py for older installations. Prefer the project venv.
+import site
+for path in (site.getusersitepackages(), str(Path(sys.base_prefix)/'Lib/site-packages')):
+    if Path(path).is_dir() and path not in sys.path:
+        sys.path.append(path)
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -254,7 +259,8 @@ def extract(package,secret):
             # Old uploaded H.264/AAC originals are remapped to direct playback
             # in this new profile only. Keep the original presentation clock.
             if not r.get('linked_media'):
-                r.update(linked_media=True,direct=True,_audio_offset=item['offset'])
+                r.update(linked_media=True,direct=True,_audio_offset=item['offset'],
+                         _aligned_preview_cache=bool(item['offset']))
                 db.execute('update recording set payload=? where id=?',(json.dumps(r,ensure_ascii=False),r['id']))
             db.execute("update library_file set stamp='',state='Missing' where version=?",(item['version'],))
         db.commit()

@@ -2,6 +2,11 @@
 from pathlib import Path
 import importlib.metadata as meta
 import hashlib, json, os, shutil, subprocess, sys, tempfile
+# Same fallback as phase1.py for older installations. Prefer the project venv.
+import site
+for path in (site.getusersitepackages(), str(Path(sys.base_prefix)/'Lib/site-packages')):
+    if Path(path).is_dir() and path not in sys.path:
+        sys.path.append(path)
 ROOT=Path(__file__).resolve().parents[1]
 model=ROOT/'work/models/large-v3'
 manifest=json.loads((ROOT/'config/large_v3_manifest.json').read_text())
